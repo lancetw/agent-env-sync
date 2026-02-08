@@ -46,6 +46,9 @@ fi
 
 # --- 3. Write agent-env.txt ---
 
+mkdir -p "${OUTPUT_DIR}"
+mkdir -p "${CONFIGS_DIR}"
+
 {
   echo "# skills"
   if [[ -n "${SKILL_LINES}" ]]; then
@@ -61,9 +64,6 @@ fi
 log "List written: ${LIST_FILE}"
 
 # --- 4. Copy config files ---
-
-mkdir -p "${OUTPUT_DIR}"
-mkdir -p "${CONFIGS_DIR}"
 
 copy_config() {
   local src="$1"
